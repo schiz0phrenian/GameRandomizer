@@ -2,12 +2,24 @@ public class Coin
 {
     public static void Flip()
     {
-        Random random = new Random();
-        int result = random.Next(0, 2);
+        Console.Write("Количество бросков: ");
+        int count;
 
-        if (result == 0)
-            Console.WriteLine("Орёл");
-        else
-            Console.WriteLine("Решка");
+        if (!int.TryParse(Console.ReadLine(), out count)
+             count < 1  count > 100)
+        {
+            Console.WriteLine("Некорректное число!");
+            return;
+        }
+
+        Random random = new Random();
+
+        for (int i = 0; i < count; i++)
+        {
+            if (random.Next(0, 2) == 0)
+                Console.WriteLine("Орёл");
+            else
+                Console.WriteLine("Решка");
+        }
     }
 }
